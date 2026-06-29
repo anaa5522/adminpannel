@@ -81,7 +81,7 @@ export default function LoginPage() {
               width={180}
               height={80}
               priority
-              className="w-[140px] sm:w-[170px] md:w-[190px] h-auto object-contain"
+              className="w-[100px] sm:w-[170px] md:w-[150px] h-auto object-contain"
             />
           </div>
 

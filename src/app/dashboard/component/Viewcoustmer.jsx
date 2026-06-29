@@ -82,7 +82,7 @@ export default function ViewCustomer() {
   }, [customers, search]);
 
   return (
-    <div className="min-h-screen bg-[#F6F2EA] p-3 sm:p-5 lg:p-6 text-gray-800">
+    <div className="min-h-screen bg-[#F6F2EA] p-3 sm:p-5 pt-20 lg:pt-2 lg:px-6 text-gray-800 md:pt-16">
 
       {/* HEADER */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">

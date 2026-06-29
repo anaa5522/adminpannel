@@ -127,7 +127,7 @@ export default function Dashboard() {
   }, [orders]);
 
   return (
-  <div className="min-h-screen w-full bg-[#F6F2EA]   ">
+  <div className="min-h-screen w-full bg-[#F6F2EA] pt-20 lg:pt-2  md:pt-20">
 
     {/* HEADER */}
     <div className="bg-white text-black p-4 rounded-2xl shadow-sm mb-6">

@@ -92,7 +92,7 @@ export default function Enquiry() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F6F2EA] ">
+    <div className="min-h-screen bg-[#F6F2EA] lg:px-6 md:pt-16 pt-20 lg:pt-2">
 
       {/* HEADER */}
       <div className="flex flex-col sm:flex-row gap-4 justify-between items-start sm:items-center mb-8">
@@ -130,7 +130,7 @@ export default function Enquiry() {
               <tr>
                 <th className="p-4">#</th>
                 <th>Name</th>
-                <th>Email</th>
+                <th  className="text-center">Email</th>
                 <th>Phone</th>
                 <th>Product</th>
                 <th>Message</th>
@@ -145,24 +145,24 @@ export default function Enquiry() {
 
                   <tr className="border-t hover:bg-gray-50 text-black">
 
-                    <td className="p-4">
+                    <td className="p-4 text-center">
                       {index + 1}
                     </td>
 
-                    <td>{item.name}</td>
+                    <td  className="text-center">{item.name}</td>
 
-                    <td>{item.email}</td>
+                    <td className="text-center">{item.email}</td>
 
-                    <td>{item.phone}</td>
+                    <td  className="text-center">{item.phone}</td>
 
-                    <td>{item.product}</td>
+                    <td  className="text-center">{item.product}</td>
 
                     <td className="text-center">
                       <button
                         onClick={() =>
                           toggleMessage(item._id)
                         }
-                        className="text-blue-600 underline"
+                        className="text-blue-600"
                       >
                         {openMsgId === item._id
                           ? "Hide"
@@ -216,7 +216,7 @@ export default function Enquiry() {
                     <tr>
                       <td
                         colSpan={8}
-                        className="bg-gray-50 p-5"
+                        className="bg-gray-50 text-black p-5"
                       >
                         {item.message}
                       </td>
@@ -231,7 +231,7 @@ export default function Enquiry() {
       </div>
 
       {/* MOBILE + TABLET CARDS */}
-      <div className="lg:hidden space-y-5">
+      <div className="lg:hidden space-y-5 ">
 
         {loading ? (
           <div className="bg-white rounded-3xl p-8 text-center">
@@ -308,7 +308,7 @@ export default function Enquiry() {
                   onClick={() =>
                     toggleMessage(item._id)
                   }
-                  className="flex-1 bg-blue-500 text-white py-3 rounded-xl flex justify-center items-center gap-2"
+                  className="flex-1 bg-[#FCB13B] text-white py-3 rounded-xl flex justify-center items-center gap-2"
                 >
                   <FiEye />
 

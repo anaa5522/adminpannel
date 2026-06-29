@@ -1,8 +1,9 @@
 "use client";
-
+import { Fragment } from "react";
 import { useEffect, useMemo, useState } from "react";
 import axios from "axios";
 import { FiEye, FiEyeOff } from "react-icons/fi";
+import React from "react";
 
 import {
   FiSearch,
@@ -120,7 +121,7 @@ export default function Order() {
 
 
   return (
-    <div className="w-full min-h-screen bg-[#F6F2EA] p-3 sm:p-5 pt-20 lg:p-6 text-black">
+    <div className="w-full min-h-screen bg-[#F6F2EA] p-3 sm:p-5 pt-20 lg:p-6 text-black md:pt-16">
       {/* Header */}
       <div className="flex flex-col lg:flex-row justify-between gap-5 mb-8">
         <div>
@@ -238,11 +239,8 @@ export default function Order() {
 
             <tbody>
               {filteredOrders.map((order) => (
-                <>
-                  <tr
-                    key={order._id}
-                    className="border-b hover:bg-slate-50"
-                  >
+                <React.Fragment key={order._id}>
+                  <tr className="border-b hover:bg-slate-50">
                     <td className="p-5 font-semibold">
                       {order.customerName}
                     </td>
@@ -273,67 +271,46 @@ export default function Order() {
                     <td className="text-right">₹{order.totalAmount}</td>
 
                     <td className="text-right">
-                      {new Date(
-                        order.createdAt
-                      ).toLocaleDateString()}
+                      {new Date(order.createdAt).toLocaleDateString()}
                     </td>
 
                     <td className="text-center">
                       <select
                         value={order.status}
                         onChange={(e) =>
-                          updateStatus(
-                            order._id,
-                            e.target.value
-                          )
+                          updateStatus(order._id, e.target.value)
                         }
                         className="border rounded-lg px-3 py-2"
                       >
-                        <option value="Pending">
-                          Pending
-                        </option>
-
-                        <option value="Processing">
-                          Processing
-                        </option>
-
-                        <option value="Delivered">
-                          Delivered
-                        </option>
+                        <option value="Pending">Pending</option>
+                        <option value="Processing">Processing</option>
+                        <option value="Delivered">Delivered</option>
                       </select>
                     </td>
 
                     <td>
                       <span
                         className={`px-3 py-2 rounded-full text-sm ${order.paymentMethod === "COD"
-                          ? "bg-orange-100 text-orange-600"
-                          : order.paymentMethod === "UPI"
-                            ? "bg-green-100 text-green-600"
-                            : "bg-blue-100 text-blue-600"
+                            ? "bg-orange-100 text-orange-600"
+                            : order.paymentMethod === "UPI"
+                              ? "bg-green-100 text-green-600"
+                              : "bg-blue-100 text-blue-600"
                           }`}
                       >
                         {order.paymentMethod}
                       </span>
                     </td>
-
-                    {/* Eye Button */}
-
                   </tr>
 
-                  {/* Dropdown Row */}
                   {openOrder === order._id && (
                     <tr>
-                      <td
-                        colSpan={9}
-                        className="bg-slate-50 p-5"
-                      >
+                      <td colSpan={9} className="bg-slate-50 p-5">
                         <div className="space-y-4">
                           {order.products.map((p, i) => (
                             <div
                               key={i}
                               className="bg-white border rounded-2xl p-4 flex items-center gap-5"
                             >
-                              {/* Product Image */}
                               <img
                                 src={
                                   p.image
@@ -348,7 +325,6 @@ export default function Order() {
                                 }}
                               />
 
-                              {/* Product Name */}
                               <div className="flex-1">
                                 <h3 className="font-bold text-lg">
                                   {p.name}
@@ -363,7 +339,6 @@ export default function Order() {
                                 </p>
                               </div>
 
-                              {/* Address */}
                               <div>
                                 <p className="font-semibold">
                                   Delivery Address
@@ -379,7 +354,7 @@ export default function Order() {
                       </td>
                     </tr>
                   )}
-                </>
+                </React.Fragment>
               ))}
             </tbody>
           </table>

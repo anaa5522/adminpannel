@@ -122,7 +122,7 @@ export default function AddProduct() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F6F2EA] py-10 px-5">
+    <div className="min-h-screen bg-[#F6F2EA] py-10 lg:px-5 md:pt-16 pt-20 lg:pt-2">
       <div className="max-w-6xl mx-auto bg-white rounded-3xl shadow-lg p-8">
 
         <h1 className="text-3xl font-bold text-[#FCB13B] mb-8">

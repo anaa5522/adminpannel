@@ -10,7 +10,7 @@ export default function Layout({ children }) {
       </div>
 
       {/* Main Content */}
-      <div className="lg:pl-22  p-6 bg-[#F6F2EA] flex-1 w-full pt-20 ">
+      <div className="lg:pl-22  p-6 bg-[#F6F2EA] flex-1 w-full  ">
         {children}
       </div>
 

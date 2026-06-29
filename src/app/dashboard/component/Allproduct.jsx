@@ -112,11 +112,11 @@ export default function Allproduct() {
 });
 
   return (
-    <div className="min-h-screen bg-[#F6F2EA] text-white p-6">
+    <div className="min-h-screen bg-[#F6F2EA] text-white lg:px-6 md:pt-16 pt-20 lg:pt-2">
       {/* Header */}
       <div className="flex flex-col lg:flex-row justify-between gap-5 mb-8">
         <div>
-          <h1 className="text-3xl font-bold text-black mb-10">
+          <h1 className="text-3xl font-bold mb-10 text-[#FCB13B]">
             Products List
           </h1>
 
@@ -180,11 +180,11 @@ export default function Allproduct() {
                   Qty
                 </th>
 
-                <th className="text-left">
+                <th className="text-center">
                   Category
                 </th>
 
-                <th className="text-left">
+                <th className="text-center">
                   Status
                 </th>
 
@@ -208,7 +208,7 @@ export default function Allproduct() {
 
                     {/* Product */}
                     <td>
-                      <div className="flex items-center gap-4">
+                      <div className="flex items-center gap-2">
                         <img
                           src={
                             product.image
@@ -216,7 +216,7 @@ export default function Allproduct() {
                               : "https://via.placeholder.com/60"
                           }
                           alt={product.name}
-                          className="w-14 h-14 rounded-xl object-cover"
+                          className="w-14 h-14 rounded-xl mr-6 object-cover"
                         />
 
                         <div>
@@ -240,12 +240,12 @@ export default function Allproduct() {
                     </td>
 
                     {/* Category */}
-                    <td>
+                    <td className="text-center">
                       {product.category || "N/A"}
                     </td>
 
                     {/* Status */}
-                    <td>
+                    <td className="text-center">
                       <button
                         onClick={() =>
                           handleStatus(
