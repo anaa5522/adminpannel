@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import {
   FaTachometerAlt,
   FaUsers,
@@ -16,7 +16,10 @@ import {
 export default function Sidebar() {
   const [openMenu, setOpenMenu] = useState(null);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [desktopOpen, setDesktopOpen] = useState(true);
+  const [desktopOpen, setDesktopOpen] = useState(false);
+const sidebarRef = useRef(null);
+	
+
 
   const menus = [
     {
@@ -72,6 +75,20 @@ export default function Sidebar() {
   const handleMenu = (id) => {
     setOpenMenu((prev) => (prev === id ? null : id));
   };
+useEffect(() => {
+  const handleClickOutside = (e) => {
+    if (sidebarRef.current && !sidebarRef.current.contains(e.target)) {
+      setDesktopOpen(false);
+      setOpenMenu(null);
+    }
+  };
+
+  document.addEventListener("mousedown", handleClickOutside);
+
+  return () => {
+    document.removeEventListener("mousedown", handleClickOutside);
+  };
+}, []);
 
   return (
     <>
@@ -82,13 +99,14 @@ export default function Sidebar() {
           alt="Logo"
           className="w-32 object-contain"
         />
+	 <button
+	    onClick={() => setMobileOpen(!mobileOpen)}
+	    className="text-2xl text-black"
+	  >
+  	  {mobileOpen ? <FaTimes /> : <FaBars />}
+	  </button>
 
-        <button
-          onClick={() => setMobileOpen(!mobileOpen)}
-          className="text-2xl text-black"
-        >
-          {mobileOpen ? <FaTimes /> : <FaBars />}
-        </button>
+      
       </header>
 
       {/* ================= MOBILE MENU ================= */}
@@ -107,10 +125,13 @@ export default function Sidebar() {
 
             {menus.map((item) => (
               <div key={item.id}>
-                <button
-                  onClick={() => handleMenu(item.id)}
-                  className="w-full flex items-center justify-between p-4 rounded-xl bg-[#FCB13B] text-white"
-                >
+               <button
+			  onClick={(e) => {
+	    		e.stopPropagation();
+	   	 handleMenu(item.id);
+	 	 }}
+		  className="w-full flex items-center justify-between p-4 rounded-xl bg-[#FCB13B] text-white"
+		>
                   <div className="flex items-center gap-4">
                     {item.icon}
                     <span>{item.title}</span>
@@ -151,30 +172,38 @@ export default function Sidebar() {
       )}
 
       {/* ================= DESKTOP SIDEBAR ================= */}
-      <aside
-        className={`hidden lg:flex fixed top-0 left-0 h-screen bg-[#F6F2EA] border-r border-gray-300 flex-col overflow-y-auto z-40 transition-all duration-300 ${
-          desktopOpen ? "w-72" : "w-20"
-        }`}
-      >
+	<aside
+  ref={sidebarRef}
+  className={`hidden lg:flex fixed top-0 left-0 h-screen bg-[#F6F2EA] border-r border-gray-300 flex-col overflow-y-auto z-40 transition-all duration-300 ${
+    desktopOpen ? "w-72" : "w-20"
+  }`}
+>
+	
+	
+	
+	
         {/* TOP */}
-        <div className="p-4 border-b flex items-center justify-between">
-
+	<div className="p-4 border-b flex items-center justify-between gap-4">
           {desktopOpen && (
             <img
               src="/Latiyal Logo Final.png"
               alt="Logo"
               className="w-32 object-contain"
-            />
+		/>
           )}
-
-          <button
-            onClick={() =>
-              setDesktopOpen(!desktopOpen)
-            }
-            className="p-3 rounded-lg bg-[#FCB13B] text-white"
-          >
-            <FaBars />
-          </button>
+		<button
+  onClick={() => {
+    setDesktopOpen((prev) => {
+      if (prev) {
+        setOpenMenu(null);
+      }
+      return !prev;
+    });
+  }}
+  className="p-2 rounded-lg bg-[#FCB13B] text-white"
+>
+  <FaBars />
+</button>      	
         </div>
 
         {/* MENU */}
@@ -199,17 +228,15 @@ export default function Sidebar() {
           {/* Dynamic Menus */}
           {menus.map((item) => (
             <div key={item.id}>
-              <button
-                onClick={() =>
-                  desktopOpen &&
-                  handleMenu(item.id)
-                }
-                className={`w-full flex items-center rounded-xl bg-[#FCB13B] text-white p-4 ${
-                  desktopOpen
-                    ? "justify-between"
-                    : "justify-center"
-                }`}
-              >
+       			<button
+  onClick={(e) => {
+    e.stopPropagation();
+    handleMenu(item.id);
+  }}
+  className={`w-full flex items-center rounded-xl bg-[#FCB13B] text-white p-4 ${
+    desktopOpen ? "justify-between" : "justify-center"
+  }`}
+>
                 <div
                   className={`flex items-center ${
                     desktopOpen
@@ -235,14 +262,13 @@ export default function Sidebar() {
                 )}
               </button>
 
-              {desktopOpen && (
-                <div
-                  className={`grid transition-all duration-300 ${
-                    openMenu === item.id
-                      ? "grid-rows-[1fr]"
-                      : "grid-rows-[0fr]"
-                  }`}
-                >
+              <div
+  className={`grid transition-all duration-300 ${
+    desktopOpen && openMenu === item.id
+      ? "grid-rows-[1fr]"
+      : "grid-rows-[0fr]"
+  }`}
+>
                   <div className="overflow-hidden">
                     {item.subMenu.map((sub) => (
                       <Link
@@ -256,7 +282,7 @@ export default function Sidebar() {
                     ))}
                   </div>
                 </div>
-              )}
+              
             </div>
           ))}
         </div>

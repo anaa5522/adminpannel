@@ -21,7 +21,7 @@ export default function ViewCustomer() {
       setLoading(true);
 
       const res = await axios.get(
-        "http://localhost:7000/api/customers"
+        "https://admin.bluecityweb.in/api/customers"
       );
 
       if (res.data.success) {
@@ -47,7 +47,7 @@ export default function ViewCustomer() {
 
     try {
       await axios.delete(
-        `http://localhost:7000/api/customers/${id}`
+        `https://admin.bluecityweb.in/api/customers/${id}`
       );
 
       setCustomers((prev) =>
@@ -276,40 +276,25 @@ export default function ViewCustomer() {
                                     className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border rounded-xl p-4"
                                   >
 
-                                    <div className="flex items-center gap-3">
+					<div className="flex items-center gap-3">
+  <img
+    src={
+      p.image
+        ? `https://bluecityweb.in${p.image}`
+        : "/no-image.png"
+    }
+    alt={p.name}
+    className="w-14 h-14 rounded-lg object-cover"
+  />
 
-                                      <img
-                                        src={
-                                          p.image
-                                            ? `http://localhost:7000${p.image}`
-                                            : "/no-image.png"
-                                        }
-                                        alt={
-                                          p.name
-                                        }
-                                        className="w-14 h-14 rounded-lg object-cover"
-                                      />
+  <div>
+    <p className="font-semibold">{p.name}</p>
 
-                                      <div>
-
-                                        <p className="font-semibold">
-                                          {
-                                            p.name
-                                          }
-                                        </p>
-
-                                        <p className="text-sm text-gray-500">
-                                          Qty:
-                                          {" "}
-                                          {
-                                            p.qty
-                                          }
-                                        </p>
-
-                                      </div>
-
-                                    </div>
-
+    <p className="text-sm text-gray-500">
+      Qty: {p.qty}
+    </p>
+  </div>
+</div>
                                     <div className="font-bold text-blue-600">
                                       ₹
                                       {

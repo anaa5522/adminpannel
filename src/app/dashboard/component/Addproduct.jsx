@@ -92,7 +92,7 @@ export default function AddProduct() {
       data.append("image", image);
 
       const res = await axios.post(
-        "http://localhost:7000/api/admin/products",
+        "https://admin.bluecityweb.in/api/admin/products",
         data
       );
 

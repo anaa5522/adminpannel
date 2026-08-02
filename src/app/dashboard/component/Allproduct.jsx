@@ -21,7 +21,7 @@ export default function Allproduct() {
   const fetchProducts = async () => {
     try {
       const res = await axios.get(
-        "http://localhost:7000/api/admin/products"
+        "https://admin.bluecityweb.in/api/admin/products"
       );
 
       console.log("API Response:", res.data);
@@ -45,7 +45,7 @@ export default function Allproduct() {
           : "Active";
 
       await axios.put(
-        `http://localhost:7000/api/admin/products/${id}`,
+        `https://admin.bluecityweb.in/api/admin/products/${id}`,
         {
           status: newStatus,
         }
@@ -79,7 +79,7 @@ export default function Allproduct() {
 
     try {
       const res = await axios.delete(
-        `http://localhost:7000/api/admin/products/${id}`
+        `https://admin.bluecityweb.in/api/admin/products/${id}`
       );
 
       if (res.data.success) {
@@ -209,16 +209,15 @@ export default function Allproduct() {
                     {/* Product */}
                     <td>
                       <div className="flex items-center gap-2">
-                        <img
-                          src={
-                            product.image
-                              ? `http://localhost:7000${product.image}`
-                              : "https://via.placeholder.com/60"
-                          }
-                          alt={product.name}
-                          className="w-14 h-14 rounded-xl mr-6 object-cover"
-                        />
-
+                       <img
+  src={
+    product.image?.startsWith("http")
+      ? product.image
+      : `https://bluecityweb.in${product.image}`
+  }
+  alt={product.name}
+  className="w-14 w-14 rounded-xl mr-6 object-cover"
+/>
                         <div>
                           <h3 className="font-semibold">
                             {product.name}

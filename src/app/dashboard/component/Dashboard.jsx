@@ -38,7 +38,7 @@ export default function Dashboard() {
   // FETCH ORDERS
   const fetchOrders = async () => {
     try {
-      const res = await axios.get("http://localhost:7000/api/orders");
+      const res = await axios.get("https://admin.bluecityweb.in/api/orders");
       if (res.data.success) setOrders(res.data.orders || []);
     } catch (err) {
       console.log(err);
@@ -252,12 +252,15 @@ export default function Dashboard() {
                 <td className="py-4">
 
                   <div className="flex items-center gap-3">
-
-                    <img
-                      src={`http://localhost:7000${p.image}`}
-                      className="w-12 h-12 rounded-xl object-cover"
-                      alt={p.name}
-                    />
+			<img
+  src={
+    p.image?.startsWith("http")
+      ? p.image
+      : `https://bluecityweb.in${p.image}`
+  }
+  className="w-12 h-12 rounded-xl object-cover"
+  alt={p.name}
+/>
 
                     <span className="font-medium">
                       {p.name}

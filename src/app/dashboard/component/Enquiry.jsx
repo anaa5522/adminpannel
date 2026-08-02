@@ -22,12 +22,10 @@ export default function Enquiry() {
   const fetchEnquiries = async () => {
     try {
       setLoading(true);
-
-      const res = await axios.get(
-        "http://localhost:7000/admin/queries"
-      );
-
-      setEnquiries(res.data.data || []);
+	const res = await axios.get(
+	  "https://bluecityweb.in/api/website/queries"
+	);
+    setEnquiries(res.data.data || []);
     } catch (err) {
       console.log(err);
     } finally {
@@ -48,10 +46,9 @@ export default function Enquiry() {
     if (!confirmDelete) return;
 
     try {
-      await axios.delete(
-        `http://localhost:7000/admin/queries/${id}`
-      );
-
+	await axios.delete(
+  		`https://bluecityweb.in/api/website/queries/${id}`
+	);
       setEnquiries((prev) =>
         prev.filter((item) => item._id !== id)
       );
@@ -61,30 +58,21 @@ export default function Enquiry() {
   };
 
   // ================= STATUS =================
-  const toggleStatus = async (id) => {
-    try {
-      const res = await axios.patch(
-        `http://localhost:7000/admin/queries/${id}/toggle-status`
-      );
 
-      const updated = res.data.data;
+		const toggleStatus = (id) => {
+  setEnquiries((prev) =>
+    prev.map((item) =>
+      item._id === id
+        ? {
+            ...item,
+            status: item.status === "Replied" ? "New" : "Replied",
+          }
+        : item
+    )
+  );
+};
 
-      setEnquiries((prev) =>
-        prev.map((item) =>
-          item._id === id
-            ? {
-                ...item,
-                status: updated.status,
-              }
-            : item
-        )
-      );
-    } catch (err) {
-      console.log(err);
-    }
-  };
-
-  // ================= MESSAGE =================
+	//============ MESSAGE =================
   const toggleMessage = (id) => {
     setOpenMsgId((prev) =>
       prev === id ? null : id

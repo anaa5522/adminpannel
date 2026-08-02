@@ -24,7 +24,7 @@ export default function Order() {
   const fetchOrders = async () => {
     try {
       const res = await axios.get(
-        "http://localhost:7000/api/orders"
+        "https://admin.bluecityweb.in/api/orders"
       );
 
       if (res.data.success) {
@@ -42,7 +42,7 @@ export default function Order() {
   const updateStatus = async (id, status) => {
     try {
       const res = await axios.put(
-        `http://localhost:7000/api/orders/${id}`,
+        `https://admin.bluecityweb.in/api/orders/${id}`,
         {
           status,
         }
@@ -312,18 +312,22 @@ export default function Order() {
                               className="bg-white border rounded-2xl p-4 flex items-center gap-5"
                             >
                               <img
-                                src={
-                                  p.image
-                                    ? `http://localhost:7000${p.image}`
-                                    : "/no-image.png"
-                                }
-                                alt={p.name}
-                                className="w-20 h-20 rounded-lg object-cover border"
-                                onError={(e) => {
-                                  console.log("Image Error:", p.image);
-                                  e.target.src = "/no-image.png";
-                                }}
-                              />
+  src={
+    p.image
+      ? (
+          p.image.startsWith("http")
+            ? p.image
+            : `https://bluecityweb.in${p.image}`
+        )
+      : "/no-image.png"
+  }
+  alt={p.name}
+  className="w-20 h-20 rounded-lg object-cover border"
+  onError={(e) => {
+    console.log("Image Error:", p.image);
+    e.target.src = "/no-image.png";
+  }}
+/>
 
                               <div className="flex-1">
                                 <h3 className="font-bold text-lg">
