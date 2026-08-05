@@ -21,7 +21,7 @@ export default function Allproduct() {
   const fetchProducts = async () => {
     try {
       const res = await axios.get(
-        "https://admin.bluecityweb.in/api/admin/products"
+        "${process.env.NEXT_PUBLIC_API_URL}/admin/products"
       );
 
       console.log("API Response:", res.data);
@@ -45,7 +45,7 @@ export default function Allproduct() {
           : "Active";
 
       await axios.put(
-        `https://admin.bluecityweb.in/api/admin/products/${id}`,
+        `${process.env.NEXT_PUBLIC_API_URL}/admin/products/${id}`,
         {
           status: newStatus,
         }
@@ -79,7 +79,7 @@ export default function Allproduct() {
 
     try {
       const res = await axios.delete(
-        `https://admin.bluecityweb.in/api/admin/products/${id}`
+        `${process.env.NEXT_PUBLIC_API_URL}/admin/products/${id}`
       );
 
       if (res.data.success) {
@@ -213,7 +213,7 @@ export default function Allproduct() {
   src={
     product.image?.startsWith("http")
       ? product.image
-      : `https://bluecityweb.in${product.image}`
+      : `${process.env.NEXT_PUBLIC_IMAGE_URL}${product.image}`
   }
   alt={product.name}
   className="w-14 w-14 rounded-xl mr-6 object-cover"

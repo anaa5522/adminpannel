@@ -23,7 +23,7 @@ export default function Enquiry() {
     try {
       setLoading(true);
 	const res = await axios.get(
-	  "https://bluecityweb.in/api/website/queries"
+	  "${process.env.NEXT_PUBLIC_API_URL}/website/queries"
 	);
     setEnquiries(res.data.data || []);
     } catch (err) {
@@ -47,7 +47,7 @@ export default function Enquiry() {
 
     try {
 	await axios.delete(
-  		`https://bluecityweb.in/api/website/queries/${id}`
+  		`${process.env.NEXT_PUBLIC_API_URL}/website/queries/${id}`
 	);
       setEnquiries((prev) =>
         prev.filter((item) => item._id !== id)

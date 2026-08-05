@@ -24,7 +24,7 @@ export default function Order() {
   const fetchOrders = async () => {
     try {
       const res = await axios.get(
-        "https://admin.bluecityweb.in/api/orders"
+        "${process.env.NEXT_PUBLIC_API_URL}/orders"
       );
 
       if (res.data.success) {
@@ -42,7 +42,7 @@ export default function Order() {
   const updateStatus = async (id, status) => {
     try {
       const res = await axios.put(
-        `https://admin.bluecityweb.in/api/orders/${id}`,
+        `${process.env.NEXT_PUBLIC_API_URL}/orders/${id}`,
         {
           status,
         }
@@ -317,7 +317,7 @@ export default function Order() {
       ? (
           p.image.startsWith("http")
             ? p.image
-            : `https://bluecityweb.in${p.image}`
+            : `${process.env.NEXT_PUBLIC_IMAGE_URL}${p.image}`
         )
       : "/no-image.png"
   }

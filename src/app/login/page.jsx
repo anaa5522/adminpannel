@@ -19,7 +19,7 @@ export default function LoginPage() {
 
     try {
       const res = await fetch(
-           "https://admin.bluecityweb.in/api/admin/login",
+           "${process.env.NEXT_PUBLIC_API_URL}/admin/login",
         {
           method: "POST",
           headers: {

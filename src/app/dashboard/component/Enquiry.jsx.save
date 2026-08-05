@@ -24,7 +24,7 @@ export default function Enquiry() {
       setLoading(true);
 
       const res = await axios.get(
-  "https://bluecityweb.in/api/website/queries"
+  "${process.env.NEXT_PUBLIC_API_URL}/website/queries"
 );
 
       setEnquiries(res.data.data || []);
@@ -62,7 +62,7 @@ export default function Enquiry() {
   const toggleStatus = async (id) => {
     try {
       const res = await axios.patch(
-        `https://admin.bluecityweb.in/admin/queries/${id}/toggle-status`
+        `${process.env.NEXT_PUBLIC_API_URL}/admin/queries/${id}/toggle-status`
       );
 
       const updated = res.data.data;

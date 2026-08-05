@@ -21,7 +21,7 @@ export default function ViewCustomer() {
       setLoading(true);
 
       const res = await axios.get(
-        "https://admin.bluecityweb.in/api/customers"
+        "${process.env.NEXT_PUBLIC_API_URL}/customers"
       );
 
       if (res.data.success) {
@@ -47,7 +47,7 @@ export default function ViewCustomer() {
 
     try {
       await axios.delete(
-        `https://admin.bluecityweb.in/api/customers/${id}`
+        `${process.env.NEXT_PUBLIC_API_URL}/customers/${id}`
       );
 
       setCustomers((prev) =>
@@ -280,7 +280,7 @@ export default function ViewCustomer() {
   <img
     src={
       p.image
-        ? `https://bluecityweb.in${p.image}`
+        ? `${process.env.NEXT_PUBLIC_IMAGE_URL}${p.image}`
         : "/no-image.png"
     }
     alt={p.name}

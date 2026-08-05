@@ -38,7 +38,7 @@ export default function Dashboard() {
   // FETCH ORDERS
   const fetchOrders = async () => {
     try {
-      const res = await axios.get("https://admin.bluecityweb.in/api/orders");
+      const res = await axios.get("${process.env.NEXT_PUBLIC_API_URL}/orders");
       if (res.data.success) setOrders(res.data.orders || []);
     } catch (err) {
       console.log(err);
@@ -256,7 +256,7 @@ export default function Dashboard() {
   src={
     p.image?.startsWith("http")
       ? p.image
-      : `https://bluecityweb.in${p.image}`
+      : `${process.env.NEXT_PUBLIC_IMAGE_URL}${p.image}`
   }
   className="w-12 h-12 rounded-xl object-cover"
   alt={p.name}
